@@ -1,3 +1,5 @@
+import mapLimburg from './Limburg.png';
+import './App.css';
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail,
    Clock, Package, Truck, Warehouse,
@@ -8,8 +10,8 @@ import { MapPin, Phone, Mail,
 export default function CtrlAllWebsite() {
   const [currentPage, setCurrentPage] = useState('home')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isLoggedIn, setIslLoggedIn] = useState(false);
-}
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
  
 const navigation = [
   { id: 'home', label: 'Home' },
@@ -69,11 +71,6 @@ const team = [
     role: 'Functie',
     image: "#"
   },
-    {
-    name: 'Naam persoon',
-    role: 'Functie',
-    image: "#"
-  },
 ];
 
 const whyChooseUs= [
@@ -96,7 +93,7 @@ const whyChooseUs= [
     icon: <CheckCircle size={32} />,
     title: 'Persoonlijke Service',
     description: 'Elke klant krijgt een dedicated account manager'
-  },
+  }
 ];
 
 const Homepage = () => (
@@ -279,3 +276,305 @@ const WhyPage = () => (
     </section>
   </div>
 );
+
+const ContactPage = () =>  (
+  <div className="page-content">
+    <section className="page-hero">
+      <div className="container">
+        <h1 className="page-title">Contact</h1>
+        <p className="page-subtitle">We horen graag van nu</p>
+      </div>
+    </section>
+
+    <section className="contact-section">
+      <div className="container">
+        <div className="contact-grid">
+          <div className="contact-form-container">
+            <h2>Stuur ons een bericht</h2>
+            <form className="contact-form">
+              <div className="form-group">
+                <label>Naam</label>
+                <input type="text" placeholder="Uw naam" />
+              </div>
+              <div className="form-group">
+                <label>E-Mail</label>
+                <input type="text" placeholder="Waar kunnen we u mee helpen?" />
+              </div>
+              <div className="form-group">
+                <label>Bericht</label>
+                <textarea rows="5" placeholder="Uw bericht..."></textarea>
+              </div>
+              <button type="button" className="submit-button">
+                Verzenden <ArrowRight size={18} />
+                </button>
+              </form>
+            </div>
+
+            <div className="contact-info-container">
+              <h2>Contactgegevens</h2>
+              <div className="contact-info">
+                <div className="info-item">
+                  <MapPin size={24} />
+                  <div>
+                    <strong>Adres</strong>
+                    <p>Logistiekweg 123<br />1234 AB Amsterdam</p>
+                  </div>
+                </div>
+              </div>
+              <div className="info-item">
+                <Phone size={24} />
+                <div>
+                  <strong>Telefoon</strong>
+                  <p>+31 (0)20 123 4567</p>
+                </div>
+              </div>
+              <div className="info-item">
+                <Mail size={24} />
+                <div>
+                  <strong>E-Mail</strong>
+                  <p>info@ctrl-all.nl</p>
+                </div>
+              </div>
+              <div className="info-item">
+                <Clock size={24} />
+                <div>
+                  <strong>Openingstijden</strong>
+                  <p>Ma-Vr: 08:00 - 18:00<br />Za-Zo: Op afspraak</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="map-container">
+              <img 
+                src={mapLimburg}
+                alt="Kaart van Limburg"
+                className="location-map"
+                />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+);
+
+const LoginPage = () => {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    if (username && password) {
+      setIsLoggedIn(true);
+      setCurrentPage('admin');
+    }
+  };
+
+  return (
+    <div className="page-content">
+      <section className="login-section">
+        <div className="login-container">
+          <div className="login-card">
+            <h1 className="login-title">CTRL-All Portal</h1>
+            <p className="login-subtitle">Log in op uw account</p>
+            <form onSubmit={handleLogin} className="login-form">
+              <div className="form-group">
+                <label>Gebruikersnaaam</label>
+                <input 
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                />
+              </div>
+              <div className="form-group">
+                <label>Wachtwoord</label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                />
+              </div>
+              <div className="form-options">
+                <label className="checkbox-label">
+                  <input type ="checkbox" />
+                  <span> Onthoud mij</span>
+                </label>
+                <a href="#" className="forgot-password">Wachtwoord vergeten?</a>
+              </div>
+              <button type="submit" className="login-button">
+                Inloggen
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const AdminDashboard = () => (
+  <div className="page-content">
+    <section className="dashboard-section">
+      <div className="container">
+        <div className="dashboard-header">
+          <h1>Admin Dashboard</h1>
+          <button className="logout-button" onClick={() => {
+            setIsLoggedIn(false);
+            setCurrentPage('home');
+          }}>
+            Uitloggen
+          </button>
+        </div>
+
+        <div className="dashboard-stats">
+          <div className="dashboard-card">
+            <h3>Actieve Zendingen</h3>
+            <p className="dashboard-number">247</p>
+            <span className="dashboard-change positive">+12% deze week</span>
+          </div>
+          <div className="dashboard-card">
+            <h3>Nieuwe Orders</h3>
+            <p className="dashboard-number">38</p>
+            <span className="dashboard-change positive">+5% deze week</span>
+          </div>
+          <div className="dashboard-card">
+            <h3>Opslagcapaciteit</h3>
+            <p className="dashboard-number">78%</p>
+            <span className="dashboard-change">Stabiel</span>
+          </div>
+          <div className="dashboard-card">
+            <h3>Klanttevredenheid</h3>
+            <p className="dashboard-number">9.4</p>
+            <span className="dashboard-change positive">+0.3 deze maand</span>
+          </div>
+        </div>
+
+        <div className="dashboard-tables">
+          <div className="dashboard-table-card">
+            <h3>Recente Orders</h3>
+            <table className="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Klant</th>
+                  <th>Status</th>
+                  <th>Datum</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#ORD-2501</td>
+                  <td>Bedrijf A</td>
+                  <td><span className="status-badge in-transit">Onderweg</span></td>
+                </tr>
+                <tr>
+                  <td>#ORD-2500</td>
+                  <td>Bedrijf B</td>
+                  <td><span className="status-badge delivered">Afgeleverd</span></td>
+                  <td>09-12-2025</td>
+                </tr>
+                <tr>
+                  <td>#ORD-2499</td>
+                  <td>Bedrijf C</td>
+                  <td><span className="status-badge processing">In behandeling</span></td>
+                  <td>08-12-2025</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>               
+);
+
+const renderPage = () => {
+  if (currentPage === 'admin' && !isLoggedIn) {
+    setCurrentPage('login');
+    return null;
+  } 
+
+  switch (currentPage) {
+    case 'home': return <Homepage />;
+    case 'services': return <ServicePage />;
+    case 'about': return <AboutPage />;
+    case 'why;': return <WhyPage />;
+    case 'contact': return <ContactPage />;
+    case 'login': return <LoginPage />;
+    case 'admin': return <AdminDashboard />;
+    default: return <Homepage />;
+    }
+  };
+  
+  return (
+    <div className="website">
+      <nav className="navbar">
+        <div className="nav-container">
+          <div className="logo">CTRL-ALL</div>
+          <button
+            className="mobile-menu-btn"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+            {mobileMenuOpen} ? <X size={28} /> : <Menu size= {28} />
+          </button>
+
+          <ul className="nav-menu">
+            {navigation.map((item) => (
+              <li
+                key={item.id}
+                className={currentPage === item.id ? 'active' : ''}
+                onClick={() => {
+                  setCurrentPage(item.id);
+                  setMobileMenuOpen(false)
+                }}
+              >
+                {item.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+
+      <main>
+        {renderPage()}
+      </main>
+
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-logo">CTRL-ALL</div>
+          <p className="footer-text"> Uw betrouwbare partner in logistiek en transport sinds 1997</p>
+          <div className="footer-links">
+            <a href="#" onClick={(e) => {e.preventDefault(); setCurrentPage('home'); }}>Home</a>
+            <a href="#" onClick={(e) => {e.preventDefault(); setCurrentPage('services'); }}>Diensten</a>
+            <a href="#" onClick={(e) => {e.preventDefault(); setCurrentPage('about'); }}>Over ons</a>
+            <a href="#" onClick={(e) => {e.preventDefault(); setCurrentPage('contact'); }}>Contact</a>  
+            </div>
+            <div className="footer-bottom">
+               {new Date().getFullYear()} CTRL-ALL. Alle rechten voorbehouden.
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }  
+
+
+
+
+
+
+
+
+
+        
+      
+
+     
+
+         
+
+
+
+
+
+  
